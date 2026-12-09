@@ -10,7 +10,7 @@ export const zh: typeof ru = {
   exhibitCount: (count: number) => `${count} 件展品`,
   themeTitles: {
     traditions: '与中国节日和传统有关的展品',
-    symbols: '带有象征图案的展品（石榴、梅花、牡丹等）',
+    symbols: '中国文化中的象征意义',
     gifts: '赠予俄罗斯及其历代皇帝的礼物',
     inventions: '与中国发明有关的展品',
   },
