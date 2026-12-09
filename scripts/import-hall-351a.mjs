@@ -24,11 +24,11 @@ function readLiteral(node) {
   throw new Error('Unsupported exhibit data')
 }
 const specifications = [
-  ['exhibit_1', 'dragon-flask', ['symbols', 'inventions'], ['Династия Юань', '元代']],
-  ['exhibit_2', 'bronze-mirror', ['symbols', 'traditions'], ['Эпоха Тан', '唐代']],
-  ['exhibit_3', 'dragon-silk', ['traditions', 'symbols', 'inventions']],
-  ['exhibit_4', 'oracle-bone', ['traditions'], ['XIII–XI вв. до н. э., эпоха Шан', '公元前13至11世纪，商代']],
-  ['exhibit_5', 'court-lady', ['traditions'], ['Династия Тан', '唐代']],
+  ['exhibit_1', 'dragon-flask', { symbols: '1Б', inventions: '4В' }, ['Династия Юань', '元代']],
+  ['exhibit_2', 'bronze-mirror', { symbols: '7Б', traditions: '3Г' }, ['Эпоха Тан', '唐代']],
+  ['exhibit_3', 'dragon-silk', { inventions: '3В', traditions: '7Г' }],
+  ['exhibit_4', 'oracle-bone', { traditions: '2Г' }, ['XIII–XI вв. до н. э., эпоха Шан', '公元前13至11世纪，商代']],
+  ['exhibit_5', 'court-lady', { traditions: '8Г' }, ['Династия Тан', '唐代']],
 ]
 const root = 'public/assets/collection'
 mkdirSync(root, { recursive: true })
@@ -51,7 +51,7 @@ function wavDuration(path) {
   throw new Error('Unsupported WAV: ' + path)
 }
 
-const exhibits = specifications.map(([sourceId, id, topics, period]) => {
+const exhibits = specifications.map(([sourceId, id, topicCodes, period]) => {
   const item = original.find(exhibit => exhibit.id === sourceId)
   const image = id + '.webp'
   copyFileSync(join(source, item.imageFallback ?? item.image), join(root, image))
@@ -65,7 +65,7 @@ const exhibits = specifications.map(([sourceId, id, topics, period]) => {
   return {
     id, sourceId, hallId: '351a', title: localized(item.title), technique: localized(item.technique),
     description: localized(item.description), ...(period && { period: { ru: period[0], 'zh-CN': period[1] } }),
-    topics, image, audio, duration: { ru: wavDuration(wav.ru), 'zh-CN': wavDuration(wav['zh-CN']) },
+    topicCodes, image, audio, duration: { ru: wavDuration(wav.ru), 'zh-CN': wavDuration(wav['zh-CN']) },
   }
 })
 

@@ -21,10 +21,7 @@ export const exhibits: Exhibit[] = [
       "ru": "Династия Юань",
       "zh-CN": "元代"
     },
-    "topics": [
-      "symbols",
-      "inventions"
-    ],
+    "topicCodes": { "symbols": "1Б", "inventions": "4В" },
     "image": "dragon-flask.webp",
     "audio": {
       "ru": "dragon-flask-ru.mp3",
@@ -55,10 +52,7 @@ export const exhibits: Exhibit[] = [
       "ru": "Эпоха Тан",
       "zh-CN": "唐代"
     },
-    "topics": [
-      "symbols",
-      "traditions"
-    ],
+    "topicCodes": { "symbols": "7Б", "traditions": "3Г" },
     "image": "bronze-mirror.webp",
     "audio": {
       "ru": "bronze-mirror-ru.mp3",
@@ -85,11 +79,7 @@ export const exhibits: Exhibit[] = [
       "ru": "Натуральный шёлк, полотняное переплетение; наглядный пример «изобретения шёлка» и его роли в культуре и экономике. Мог быть частью праздничного убранства дома или одежды для торжественных дней. Дракон олицетворяет силу, удачу и защиту от злых духов, поэтому его использовали в декоре к крупным торжествам. Например, к Празднику весны – Китайскому Новому году.",
       "zh-CN": "天然丝绸，平纹织法；清晰地展现了“丝绸的发明”及其在文化和经济中的作用。它可能曾是节日家居装饰的一部分，也可能是特殊场合的服饰。龙象征着力量、好运和辟邪，因此常用于春节（中国新年）等重大庆典的装饰。"
     },
-    "topics": [
-      "traditions",
-      "symbols",
-      "inventions"
-    ],
+    "topicCodes": { "inventions": "3В", "traditions": "7Г" },
     "image": "dragon-silk.webp",
     "audio": {
       "ru": "dragon-silk-ru.mp3",
@@ -120,9 +110,7 @@ export const exhibits: Exhibit[] = [
       "ru": "XIII–XI вв. до н. э., эпоха Шан",
       "zh-CN": "公元前13至11世纪，商代"
     },
-    "topics": [
-      "traditions"
-    ],
+    "topicCodes": { "traditions": "2Г" },
     "image": "oracle-bone.webp",
     "audio": {
       "ru": "oracle-bone-ru.mp3",
@@ -153,9 +141,7 @@ export const exhibits: Exhibit[] = [
       "ru": "Династия Тан",
       "zh-CN": "唐代"
     },
-    "topics": [
-      "traditions"
-    ],
+    "topicCodes": { "traditions": "8Г" },
     "image": "court-lady.webp",
     "audio": {
       "ru": "court-lady-ru.mp3",

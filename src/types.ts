@@ -1,6 +1,12 @@
 export type Language = 'ru' | 'zh-CN'
 export type Localized = Record<Language, string>
 export type Topic = 'traditions' | 'symbols' | 'gifts' | 'inventions'
+export type TopicCodes = {
+  gifts?: `${number}А`
+  symbols?: `${number}Б`
+  inventions?: `${number}В`
+  traditions?: `${number}Г`
+}
 
 export interface Exhibit {
   id: string
@@ -10,10 +16,18 @@ export interface Exhibit {
   technique: Localized
   description: Localized
   period?: Localized
-  topics: Topic[]
+  topicCodes: TopicCodes
   image: string
   audio: Record<Language, string>
   duration: Record<Language, number>
+}
+
+export interface HallView {
+  image: string
+  width: number
+  height: number
+  crop?: { start: number; end: number }
+  stops?: { exhibitId: string; x: number; y: number }[]
 }
 
 export interface Hall {
@@ -22,5 +36,5 @@ export interface Hall {
   title?: Localized
   description?: Localized
   mapArea?: { x: number; y: number; width: number; height: number }
-  views: { image: string; width: number; height: number }[]
+  views: HallView[]
 }

@@ -3,7 +3,7 @@ main { flex: 1; }
 .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .header-inner { min-height: 76px; display: flex; gap: 20px; justify-content: space-between; align-items: center; }
 .wordmark { display: flex; gap: 11px; align-items: center; }
-.wordmark img { width: 38px; height: 38px; flex: 0 0 auto; }
+.wordmark-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; background: var(--accent); color: var(--white); }
 .wordmark strong { display: block; font-family: var(--serif); font-size: 1.34rem; font-weight: 400; line-height: 1.06; }
 .wordmark small { display: block; color: var(--muted); font-size: .68rem; margin-top: 3px; }
 .nav { display: flex; gap: clamp(12px, 2.5vw, 36px); align-self: stretch; }

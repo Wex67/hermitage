@@ -6,15 +6,14 @@ export function ImageViewer({ label, children, viewportRef, horizontal = false }
   viewportRef?: Ref<HTMLDivElement>
   horizontal?: boolean
 }) {
-  const drag = useRef<{ id: number; x: number; y: number; left: number; top: number; moved: boolean } | null>(null)
+  const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const suppressClick = useRef(false)
 
   function start(event: PointerEvent<HTMLDivElement>) {
-    if (!event.isPrimary || event.button !== 0 || event.pointerType !== 'mouse') return
+    if (!event.isPrimary || event.button !== 0) return
     suppressClick.current = false
-    const element = event.currentTarget
-    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY,
-      left: element.scrollLeft, top: element.scrollTop, moved: false }
+    if (event.pointerType !== 'mouse') return
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
   }
 
   function move(event: PointerEvent<HTMLDivElement>) {
@@ -28,8 +27,10 @@ export function ImageViewer({ label, children, viewportRef, horizontal = false }
     current.moved = true
     suppressClick.current = true
     if (!element.hasPointerCapture(event.pointerId)) element.setPointerCapture(event.pointerId)
-    element.scrollLeft = current.left - dx
-    if (!horizontal) element.scrollTop = current.top - dy
+    element.scrollLeft -= dx
+    if (!horizontal) element.scrollTop -= dy
+    current.x = event.clientX
+    current.y = event.clientY
   }
 
   return <div ref={viewportRef} className={horizontal ? 'image-viewer horizontal-viewer' : 'image-viewer'} tabIndex={0} role="region" aria-label={label}

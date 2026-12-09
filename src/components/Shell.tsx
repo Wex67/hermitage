@@ -1,4 +1,4 @@
-import { BookOpen, Download, House, Map, WifiOff } from 'lucide-react'
+import { BookOpen, Download, House, Landmark, Map, WifiOff } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '../hooks/useLanguage'
@@ -25,7 +25,7 @@ export function Shell() {
     <header className="site-header">
       <div className="frame header-inner">
         <Link className="wordmark" to="/">
-          <img src={import.meta.env.BASE_URL + 'icons/app-192.png'} alt="" />
+          <span className="wordmark-icon" aria-hidden="true"><Landmark size={24} strokeWidth={1.5} /></span>
           <span><strong>{t.brand}</strong><small>{t.collection}</small></span>
         </Link>
         <nav className="nav" aria-label={t.collection}>

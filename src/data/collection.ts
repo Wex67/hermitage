@@ -1,18 +1,13 @@
 import type { Hall, Topic } from '../types'
-import { exhibits } from './exhibits'
+import { exhibits as prototypeExhibits } from './exhibits'
+import { guiVessel } from './gui-vessel'
 
-export { exhibits }
+export const exhibits = [...prototypeExhibits, guiVessel]
 
 export const topics: Topic[] = ['traditions', 'symbols', 'gifts', 'inventions']
-export const floorPlan = { file: 'floor-plan.png', width: 813, height: 578 }
+export const floorPlan = { file: 'floor-plan-v2.png', width: 1170, height: 832 }
 
 export const halls: Hall[] = [
-{
-  id: '351',
-  number: '351',
-  mapArea: { x: 235, y: 223, width: 19, height: 26 },
-  views: [],
-},
 {
   id: '351a',
   number: '351а',
@@ -21,16 +16,31 @@ export const halls: Hall[] = [
     ru: 'Календарные ритуалы, символика шелка, танская терракота и гадательные кости.',
     'zh-CN': '古历法祭祀仪式、丝绸象征意义、唐代陶俑与商代甲骨卜辞。',
   },
-  mapArea: { x: 254, y: 236, width: 33, height: 28 },
+  mapArea: { x: 366, y: 339, width: 46, height: 39 },
   views: [
-    { image: 'hall-351a-view-1.jpg', width: 1280, height: 352 },
-    { image: 'hall-351a-view-2.jpg', width: 1126, height: 339 },
+    // Both shots show the same doorways. Trim the overlaps at those landmarks.
+    {
+      image: 'hall-351a-view-2-wide.jpg', width: 1280, height: 339, crop: { start: 113, end: 919 },
+      stops: [
+        { exhibitId: 'bronze-mirror', x: 14, y: 47 },
+        { exhibitId: 'dragon-silk', x: 31, y: 71 },
+        { exhibitId: 'dragon-flask', x: 48, y: 40 },
+      ],
+    },
+    {
+      image: 'hall-351a-view-1.jpg', width: 1280, height: 352, crop: { start: 140, end: 1235 },
+      stops: [
+        { exhibitId: 'oracle-bone', x: 18, y: 51 },
+        { exhibitId: 'gui-vessel', x: 35, y: 70 },
+        { exhibitId: 'court-lady', x: 51, y: 46 },
+      ],
+    },
   ],
 },
-{ id: '352', number: '352', mapArea: { x: 254, y: 264, width: 33, height: 42 }, views: [] },
-{ id: '353', number: '353', mapArea: { x: 254, y: 306, width: 33, height: 28 }, views: [] },
-{ id: '354', number: '354', mapArea: { x: 254, y: 334, width: 33, height: 29 }, views: [] },
-{ id: '355', number: '355', mapArea: { x: 254, y: 363, width: 33, height: 26 }, views: [] },
+{ id: '352', number: '352', mapArea: { x: 366, y: 378, width: 46, height: 62 }, views: [] },
+{ id: '353', number: '353', mapArea: { x: 366, y: 440, width: 46, height: 41 }, views: [] },
+{ id: '354', number: '354', mapArea: { x: 366, y: 481, width: 46, height: 41 }, views: [] },
+{ id: '355', number: '355', mapArea: { x: 366, y: 522, width: 46, height: 41 }, views: [] },
 ]
 
 export const exhibition = {

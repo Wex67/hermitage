@@ -1,3 +1,5 @@
+const exhibitPlural = new Intl.PluralRules('ru')
+
 export const ru = {
   brand: 'Эрмитаж', collection: 'Китайская коллекция', home: 'Главная', catalogue: 'Каталог',
   plan: 'План залов', offline: 'Офлайн-доступ', language: 'Язык интерфейса',
@@ -5,15 +7,22 @@ export const ru = {
   aboutExhibition: 'О выставке',
   openCatalogue: 'Открыть каталог', goToPlan: 'Посмотреть план', exploreHalls: 'Исследовать залы',
   themes: 'Коллекция по темам', exhibits: 'Экспонаты', viewAll: 'Весь каталог',
-  traditions: 'Традиции', symbols: 'Символы', gifts: 'Подарки Китая России', inventions: 'Изобретения',
+  exhibitCount: (count: number) => {
+    const form = exhibitPlural.select(count)
+    return `${count} ${form === 'one' ? 'экспонат' : form === 'few' ? 'экспоната' : 'экспонатов'}`
+  },
+  themeTitles: {
+    traditions: 'Экспонаты, связанные с праздниками и традициями Китая',
+    symbols: 'Экспонаты с символами (гранат, слива, пионы и др.)',
+    gifts: 'Подарки, сделанные России и императорам России',
+    inventions: 'Экспонаты связанные с изобретениями Китая',
+  },
   search: 'Поиск экспонатов', searchHint: 'Название, материал или эпоха', hall: 'Зал', halls: 'Залы',
   theme: 'Тема', allHalls: 'Все залы', allTopics: 'Все темы', reset: 'Сбросить фильтры',
   empty: 'По вашему запросу экспонаты не найдены.', pendingTheme: 'Материалы по этой теме готовятся.',
   pendingHall: 'Материалы этого зала готовятся.', pendingShort: 'Материалы готовятся',
-  backCatalogue: 'К каталогу', backHall: 'К залу',
-  overview: 'Обзор зала', view: 'Ракурс', panoramaHint: 'Перетяните снимок влево или вправо.',
-  guideExhibits: 'Экспонаты путеводителя',
-  placementNote: 'Точное положение этих предметов на снимках пока не подтверждено.',
+  backCatalogue: 'К каталогу',
+  overview: 'Панорама зала', panoramaHint: 'Листайте панораму в стороны. Метки открывают карточки экспонатов.',
   mapHint: 'Выберите отмеченный зал на плане или в списке.',
   mapFocus: 'Приблизить залы', mapSource: 'План Государственного Эрмитажа',
   zoomIn: 'Увеличить', zoomOut: 'Уменьшить', zoomReset: 'Сбросить масштаб',

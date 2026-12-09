@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Search } from 'lucide-react'
+import { BookOpen, Search } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ExhibitGrid } from '../components/ExhibitGrid'
@@ -29,20 +29,25 @@ export function Home() {
     <div className="home-tools">
       <form className="home-search" onSubmit={search} role="search">
         <label htmlFor="home-search">{t.search}</label>
-        <div className="search-field"><Search size={20} aria-hidden="true" />
+        <div className="search-field">
           <input id="home-search" type="search" placeholder={t.searchHint} value={query} onChange={e => setQuery(e.target.value)} />
-          <button type="submit" aria-label={t.search}><ArrowRight size={21} /></button>
+          <button type="submit" aria-label={t.search}><Search size={21} aria-hidden="true" /></button>
         </div>
       </form>
-      <Link className="button primary" to="/catalogue">{t.openCatalogue}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+      <Link className="button primary" to="/catalogue"><BookOpen size={19} aria-hidden="true" />{t.openCatalogue}</Link>
     </div>
     <section className="home-section">
-      <div className="section-heading"><h2>{t.exhibits}</h2><Link className="text-link" to="/catalogue">{t.viewAll}<ArrowRight size={17} /></Link></div>
+      <div className="section-heading"><h2>{t.exhibits}</h2><Link className="text-link" to="/catalogue">{t.viewAll}</Link></div>
       <ExhibitGrid items={exhibits} />
     </section>
-    <section className="home-section">
-      <div className="section-heading"><h2>{t.themes}</h2></div>
-      <div className="topic-links">{topics.map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>{t[topic]}<ArrowUpRight size={18} /></Link>)}</div>
+    <section className="home-section topic-section" aria-labelledby="topics-heading">
+      <div className="topic-heading"><h2 id="topics-heading">{t.themes}</h2></div>
+      <div className="topic-links">
+        {topics.map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>
+          <span className="topic-title">{t.themeTitles[topic]}</span>
+          <span className="topic-count">{t.exhibitCount(exhibits.filter(item => item.topicCodes[topic]).length)}</span>
+        </Link>)}
+      </div>
     </section>
   </div>
 }

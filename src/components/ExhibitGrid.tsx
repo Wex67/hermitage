@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { halls } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
@@ -13,7 +12,7 @@ export function ExhibitGrid({ items }: { items: Exhibit[] }) {
         <div className="card-media"><MediaImage file={item.image} alt="" loading="lazy" width={1280} height={1707} /></div>
         <div className="card-copy">
           <div className="card-meta">{t.hall} {halls.find(hall => hall.id === item.hallId)?.number}</div>
-          <h3>{item.title[language]} <ArrowUpRight size={19} aria-hidden="true" /></h3>
+          <h3>{item.title[language]}</h3>
           <p>{item.technique[language]}</p>
         </div>
       </Link>

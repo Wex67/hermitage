@@ -1,8 +1,8 @@
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { BookOpen, DoorOpen } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { AudioGuide } from '../components/AudioGuide'
 import { MediaImage } from '../components/MediaImage'
-import { exhibits, halls } from '../data/collection'
+import { exhibits, halls, topics } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
 import { NotFound } from './NotFound'
 
@@ -15,8 +15,8 @@ export function Exhibit() {
 
   return <article className="frame page exhibit-page">
     <div className="back-links">
-      <Link className="text-link" to="/catalogue"><ArrowLeft size={17} />{t.backCatalogue}</Link>
-      {hall && <Link className="text-link" to={'/halls/' + hall.id}>{t.hall} {hall.number}<ArrowUpRight size={17} /></Link>}
+      <Link className="text-link" to="/catalogue"><BookOpen size={17} aria-hidden="true" />{t.backCatalogue}</Link>
+      {hall && <Link className="text-link" to={'/halls/' + hall.id}><DoorOpen size={17} aria-hidden="true" />{t.hall} {hall.number}</Link>}
     </div>
     <div className="exhibit-layout">
       <figure className="exhibit-figure">
@@ -31,7 +31,7 @@ export function Exhibit() {
           <h2>{t.about}</h2>
           <p>{item.description[language]}</p>
           <div className="tags" aria-label={t.themes}>
-            {item.topics.map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>{t[topic]}</Link>)}
+            {topics.filter(topic => item.topicCodes[topic]).map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>{t.themeTitles[topic]}</Link>)}
           </div>
         </section>
       </div>

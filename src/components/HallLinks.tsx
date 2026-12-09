@@ -1,4 +1,4 @@
-import { ArrowUpRight, Map } from 'lucide-react'
+import { DoorOpen, Map } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { halls, hasHallMaterials } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
@@ -16,7 +16,7 @@ export function HallLinks({ showPlan = false }: { showPlan?: boolean }) {
           aria-label={t.hall + ' ' + hall.number + ' · ' + details}>
           <span className="room-number">{hall.number}</span>
           <span>{details}</span>
-          <ArrowUpRight size={17} aria-hidden="true" />
+          {ready && <DoorOpen size={18} aria-hidden="true" />}
         </Link></li>
       })}
     </ul>
