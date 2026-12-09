@@ -16,17 +16,11 @@ export interface Exhibit {
   duration: Record<Language, number>
 }
 
-export interface Hotspot {
-  exhibitId: string
-  x: number
-  y: number
-}
-
 export interface Hall {
   id: string
   number: string
-  title: Localized
-  description: Localized
+  title?: Localized
+  description?: Localized
   mapArea?: { x: number; y: number; width: number; height: number }
-  views: { image: string; width: number; height: number; hotspots: Hotspot[] }[]
+  views: { image: string; width: number; height: number }[]
 }

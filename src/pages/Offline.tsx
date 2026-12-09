@@ -1,12 +1,13 @@
 import { Download, HardDrive, RotateCcw, Smartphone, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import { halls } from '../data/collection'
+import { halls, hasHallMaterials } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
 import { available, downloadPackage, packageFiles, removePackages, savedCount, totalBytes } from '../services/offline'
 
 const allFiles = packageFiles()
-const roomPackages = halls.map(hall => ({ hall, files: packageFiles(hall.id) }))
+const roomPackages = halls.filter(hasHallMaterials)
+  .map(hall => ({ hall, files: packageFiles(hall.id) }))
 type Notice = 'downloaded' | 'removed' | 'downloadError' | 'unavailable'
 type Action = { type: 'download'; files: typeof allFiles } | { type: 'remove' } | { type: 'check' }
 

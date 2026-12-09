@@ -1,11 +1,11 @@
-import { exhibits, fileInfo, halls, mediaUrl, planImage } from '../data/collection'
+import { exhibits, fileInfo, floorPlan, halls, mediaUrl } from '../data/collection'
 import { mediaCache } from './cacheName'
 
 export const available = import.meta.env.PROD && 'caches' in globalThis && 'serviceWorker' in navigator
 
 export function packageFiles(hallId?: string) {
   const selectedHalls = hallId ? halls.filter(hall => hall.id === hallId) : halls
-  const files = new Set([planImage])
+  const files = new Set([floorPlan.file])
   for (const hall of selectedHalls) {
     for (const view of hall.views) files.add(view.image)
     for (const item of exhibits.filter(exhibit => exhibit.hallId === hall.id)) {

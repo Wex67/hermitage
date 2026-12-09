@@ -44,6 +44,5 @@ export function Shell() {
       {applyUpdate && <span>{t.update} <button type="button" onClick={applyUpdate}>{t.reload}</button></span>}
     </div>}
     <main id="content" ref={content} tabIndex={-1}><Outlet context={{ install }} /></main>
-    <footer className="frame site-footer"><span>{t.brand} · {t.collection}</span><span>{t.footer}</span></footer>
   </>
 }

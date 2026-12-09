@@ -42,7 +42,7 @@ export function Catalogue() {
       <label><span id="hall-filter-label">{t.hall}</span>
         <select aria-labelledby="hall-filter-label" value={hall} onChange={e => update('hall', e.target.value)}>
           <option value="">{t.allHalls}</option>
-          {halls.map(item => <option value={item.id} key={item.id}>{item.number} · {item.title[language]}</option>)}
+          {halls.map(item => <option value={item.id} key={item.id}>{item.title ? item.number + ' · ' + item.title[language] : item.number}</option>)}
         </select>
       </label>
       <label><span id="topic-filter-label">{t.theme}</span>
@@ -53,7 +53,8 @@ export function Catalogue() {
       </label>
     </div>
     {matches.length ? <ExhibitGrid items={matches} /> : <div className="empty" role="status">
-      <p>{topic && !exhibits.some(item => item.topics.includes(topic)) ? t.pendingTheme : t.empty}</p>
+      <p>{hall && !exhibits.some(item => item.hallId === hall) ? t.pendingHall :
+        topic && !exhibits.some(item => item.topics.includes(topic)) ? t.pendingTheme : t.empty}</p>
       <button type="button" className="button outline" onClick={() => setParams({})}>{t.reset}</button>
     </div>}
   </div>

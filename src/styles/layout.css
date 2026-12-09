@@ -14,7 +14,6 @@ main { flex: 1; }
 .languages { display: inline-flex; align-items: center; border: 1px solid var(--line); padding: 2px; gap: 2px; white-space: nowrap; flex: 0 0 auto; }
 .languages button { min-width: 42px; min-height: 38px; border: 0; padding: 0 7px; color: var(--muted); background: transparent; font-size: .83rem; font-weight: 600; }
 .languages button[aria-pressed=true] { color: var(--white); background: var(--accent); }
-.site-footer { display: flex; justify-content: space-between; gap: 10px; padding-block: 22px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 .skip { position: fixed; top: 10px; left: 10px; z-index: 20; padding: 12px; background: var(--white); transform: translateY(-160%); }
 .skip:focus { transform: none; }
 .status-bar { display: flex; flex-wrap: wrap; column-gap: 18px; align-items: center; color: var(--accent); padding-top: 10px; }
@@ -27,5 +26,4 @@ main { flex: 1; }
   .nav a { flex: 1; align-items: center; justify-content: center; flex-direction: column; min-width: 0; min-height: 55px; border: 0; padding: 2px; gap: 3px; font-size: .66rem; text-align: center; }
   .nav a.active { background: var(--pale); }
   .nav svg { display: block; }
-  .site-footer { flex-wrap: wrap; }
 }

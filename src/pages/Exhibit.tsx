@@ -23,7 +23,7 @@ export function Exhibit() {
         <MediaImage file={item.image} alt={item.title[language]} width={1280} height={1707} fetchPriority="high" />
       </figure>
       <div className="exhibit-copy">
-        {item.period && <p className="kicker"><span />{item.period[language]}</p>}
+        {item.period && <p className="kicker">{item.period[language]}</p>}
         <h1>{item.title[language]}</h1>
         <AudioGuide key={item.id} item={item} />
         <p className="exhibit-technique"><span>{t.technique}</span>{item.technique[language]}</p>

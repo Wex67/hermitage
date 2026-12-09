@@ -1,48 +1,65 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Map as MapIcon, Minus, Plus, RotateCcw, ScanLine } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowLeft, ArrowUpRight, Crosshair, Map as MapIcon, Minus, Plus, RotateCcw } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ExhibitGrid } from '../components/ExhibitGrid'
+import { HallLinks } from '../components/HallLinks'
 import { ImageViewer } from '../components/ImageViewer'
 import { MediaImage } from '../components/MediaImage'
-import { exhibits, halls, planImage } from '../data/collection'
+import { exhibits, floorPlan, halls, hasHallMaterials } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
 import type { Hall as HallData } from '../types'
 import { NotFound } from './NotFound'
 
 export function Plan() {
-  const { t, language } = useLanguage()
-  const [zoom, setZoom] = useState(1)
+  const { t } = useLanguage()
+  const viewport = useRef<HTMLDivElement>(null)
+  const [view, setView] = useState(() => window.matchMedia('(max-width: 720px)').matches
+    ? { zoom: 2.5, x: 0.32, y: 0.53 } : { zoom: 1, x: 0, y: 0 })
+
+  useLayoutEffect(() => {
+    const element = viewport.current
+    if (!element) return
+    element.scrollLeft = view.x * element.scrollWidth - element.clientWidth / 2
+    element.scrollTop = view.y * element.scrollHeight - element.clientHeight / 2
+  }, [view])
+
+  function zoomBy(step: number) {
+    const element = viewport.current
+    if (!element) return
+    setView(current => ({
+      zoom: Math.min(4, Math.max(1, current.zoom + step)),
+      x: (element.scrollLeft + element.clientWidth / 2) / element.scrollWidth,
+      y: (element.scrollTop + element.clientHeight / 2) / element.scrollHeight,
+    }))
+  }
 
   return <div className="frame page">
-    <p className="kicker"><span />{t.floor}</p>
+    <p className="kicker">{t.floor}</p>
     <h1>{t.plan}</h1>
     <div className="plan-layout">
       <section>
         <div className="viewer-toolbar">
           <p>{t.mapHint}</p>
           <div className="zoom-controls">
-            <button type="button" aria-label={t.zoomOut} disabled={zoom === 1} onClick={() => setZoom(value => value - 0.5)}><Minus size={19} /></button>
-            <button type="button" aria-label={t.zoomReset} onClick={() => setZoom(1)}><RotateCcw size={17} /></button>
-            <button type="button" aria-label={t.zoomIn} disabled={zoom === 3} onClick={() => setZoom(value => value + 0.5)}><Plus size={19} /></button>
+            <button type="button" aria-label={t.mapFocus} title={t.mapFocus} onClick={() => setView({ zoom: 2.5, x: 0.32, y: 0.53 })}><Crosshair size={19} /></button>
+            <button type="button" aria-label={t.zoomOut} disabled={view.zoom === 1} onClick={() => zoomBy(-0.5)}><Minus size={19} /></button>
+            <button type="button" aria-label={t.zoomReset} onClick={() => setView({ zoom: 1, x: 0, y: 0 })}><RotateCcw size={17} /></button>
+            <button type="button" aria-label={t.zoomIn} disabled={view.zoom === 4} onClick={() => zoomBy(0.5)}><Plus size={19} /></button>
           </div>
         </div>
-        <ImageViewer label={t.plan}>
-          <div className="plan-stage" style={{ width: zoom * 100 + '%' }}>
-            <MediaImage file={planImage} width={1504} height={2052} alt={t.plan} draggable={false} />
-            {halls.map(({ id, number, mapArea }) => mapArea && <Link className="map-point" key={id} to={'/halls/' + id}
-              aria-label={t.hall + ' ' + number} style={{
-                left: mapArea.x + '%', top: mapArea.y + '%', width: mapArea.width + '%', height: mapArea.height + '%',
-              }}>{number}</Link>)}
+        <ImageViewer label={t.plan} viewportRef={viewport}>
+          <div className="plan-stage" style={{ width: view.zoom * 100 + '%', aspectRatio: floorPlan.width + ' / ' + floorPlan.height }}>
+            <MediaImage file={floorPlan.file} width={floorPlan.width} height={floorPlan.height} alt={t.mapSource} draggable={false} />
+            {halls.map(hall => hall.mapArea && <Link
+              className={hasHallMaterials(hall) ? 'map-point is-ready' : 'map-point'} key={hall.id} to={'/halls/' + hall.id}
+              aria-label={t.hall + ' ' + hall.number} style={{
+                left: 100 * hall.mapArea.x / floorPlan.width + '%', top: 100 * hall.mapArea.y / floorPlan.height + '%',
+                width: 100 * hall.mapArea.width / floorPlan.width + '%', height: 100 * hall.mapArea.height / floorPlan.height + '%',
+              }}>{hall.number}</Link>)}
           </div>
         </ImageViewer>
       </section>
-      <aside className="plan-legend">
-        <h2>{t.halls}</h2>
-        {halls.map(hall => <Link className="hall-shortcut" key={hall.id} to={'/halls/' + hall.id}>
-          <span><small>{t.hall} {hall.number}</small><strong>{hall.title[language]}</strong></span><ArrowUpRight size={22} />
-        </Link>)}
-        <p>{t.pendingHalls}</p>
-      </aside>
+      <HallLinks />
     </div>
   </div>
 }
@@ -56,18 +73,18 @@ export function Hall() {
 
   return <div className="frame page">
     <Link className="text-link back" to="/plan"><ArrowLeft size={17} />{t.plan}</Link>
-    <p className="kicker"><span />{t.hall} {hall.number} · {t.floor}</p>
-    <h1>{hall.title[language]}</h1>
-    <p className="lede">{hall.description[language]}</p>
+    <p className="kicker">{hall.title ? t.hall + ' ' + hall.number + ' · ' : ''}{t.floor}</p>
+    <h1>{hall.title?.[language] ?? t.hall + ' ' + hall.number}</h1>
+    {hall.description && <p className="lede">{hall.description[language]}</p>}
     {hall.views.length > 0 && <>
-      <Link className="button primary" to="overview"><ScanLine size={19} />{t.overview}<ArrowUpRight size={18} /></Link>
+      <Link className="button primary" to="overview">{t.overview}<ArrowUpRight size={18} /></Link>
       <div className="hall-images">{hall.views.map((view, index) => <MediaImage key={view.image} file={view.image}
         alt={t.view + ' ' + (index + 1)} width={view.width} height={view.height} />)}</div>
     </>}
-    <section className="home-section">
+    {items.length > 0 ? <section className="home-section">
       <div className="section-heading"><h2>{t.exhibits}</h2><Link className="text-link" to="/plan"><MapIcon size={18} />{t.plan}</Link></div>
-      {items.length > 0 ? <ExhibitGrid items={items} /> : <p>{t.pendingHalls}</p>}
-    </section>
+      <ExhibitGrid items={items} />
+    </section> : <p className="lede">{t.pendingHall}</p>}
   </div>
 }
 
@@ -81,33 +98,35 @@ function RoomViewer({ hall }: { hall: HallData }) {
   const { t, language } = useLanguage()
   const [index, setIndex] = useState(0)
   const view = hall.views[index]
-  const points = view.hotspots.flatMap(point => {
-    const exhibit = exhibits.find(item => item.id === point.exhibitId)
-    return exhibit ? [{ ...point, exhibit }] : []
-  })
+  const items = exhibits.filter(exhibit => exhibit.hallId === hall.id)
 
   return <div className="frame page">
     <Link className="text-link back" to={'/halls/' + hall.id}><ArrowLeft size={17} />{t.backHall}</Link>
-    <p className="kicker"><span />{t.hall} {hall.number}</p>
+    <p className="kicker">{t.hall} {hall.number}</p>
     <h1>{t.overview}</h1>
-    <div className="viewer-toolbar">
-      <p>{t.panoramaHint}</p>
-      <div className="languages angles" role="group" aria-label={t.overview}>
-        {hall.views.map((item, angle) => <button key={item.image} aria-pressed={angle === index} type="button"
-          onClick={() => setIndex(angle)}>{t.view} {angle + 1}</button>)}
+    <figure className="room-panorama">
+      <div className="viewer-toolbar">
+        <p>{t.panoramaHint}</p>
+        <div className="angles" role="group" aria-label={t.overview}>
+          {hall.views.map((item, angle) => <button key={item.image} aria-pressed={angle === index} type="button"
+            onClick={() => setIndex(angle)}>{t.view} {angle + 1}</button>)}
+        </div>
       </div>
-    </div>
-    <ImageViewer key={view.image} label={t.view + ' ' + (index + 1)}>
-      <div className="panorama-stage">
-        <MediaImage file={view.image} alt={hall.title[language]} width={view.width} height={view.height} draggable={false} />
-        {points.map(({ x, y, exhibit }, i) => <Link key={exhibit.id} className="view-point"
-          style={{ left: x + '%', top: y + '%' }} to={'/exhibits/' + exhibit.id}
-          aria-label={exhibit.title[language]}>{i + 1}</Link>)}
-      </div>
-    </ImageViewer>
-    <ol className="point-list">
-      {points.map(({ exhibit }) => <li key={exhibit.id}><Link to={'/exhibits/' + exhibit.id}>
-        {exhibit.title[language]}<ArrowRight size={17} /></Link></li>)}
-    </ol>
+      <ImageViewer key={view.image} label={t.view + ' ' + (index + 1)} horizontal>
+        <div className="panorama-stage" style={{ aspectRatio: view.width + ' / ' + view.height }}>
+          <MediaImage file={view.image} alt={hall.title?.[language] ?? t.hall + ' ' + hall.number} width={view.width} height={view.height} draggable={false} />
+        </div>
+      </ImageViewer>
+      {items.length > 0 && <figcaption className="panorama-caption">
+        <h2>{t.guideExhibits}</h2>
+        <p>{t.placementNote}</p>
+        <ul className="panorama-exhibits">
+          {items.map(item => <li key={item.id}><Link to={'/exhibits/' + item.id}>
+            <MediaImage file={item.image} alt="" width={1280} height={1707} loading="lazy" />
+            <span>{item.title[language]}</span>
+          </Link></li>)}
+        </ul>
+      </figcaption>}
+    </figure>
   </div>
 }
