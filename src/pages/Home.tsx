@@ -26,18 +26,18 @@ export function Home() {
       </section>
       <HallLinks showPlan />
     </div>
-    <div className="home-tools">
-      <form className="home-search" onSubmit={search} role="search">
-        <label htmlFor="home-search">{t.search}</label>
-        <div className="search-field">
-          <input id="home-search" type="search" placeholder={t.searchHint} value={query} onChange={e => setQuery(e.target.value)} />
-          <button type="submit" aria-label={t.search}><Search size={21} aria-hidden="true" /></button>
-        </div>
-      </form>
-      <Link className="button primary" to="/catalogue"><BookOpen size={19} aria-hidden="true" />{t.openCatalogue}</Link>
-    </div>
     <section className="home-section">
-      <div className="section-heading"><h2>{t.exhibits}</h2><Link className="text-link" to="/catalogue">{t.viewAll}</Link></div>
+      <div className="section-heading"><h2>{t.exhibits}</h2></div>
+      <div className="home-tools">
+        <form className="home-search" onSubmit={search} role="search">
+          <label htmlFor="home-search">{t.search}</label>
+          <div className="search-field">
+            <input id="home-search" type="search" placeholder={t.searchHint} value={query} onChange={e => setQuery(e.target.value)} />
+            <button type="submit" aria-label={t.search}><Search size={21} aria-hidden="true" /></button>
+          </div>
+        </form>
+        <Link className="button primary" to="/catalogue"><BookOpen size={19} aria-hidden="true" />{t.openCatalogue}</Link>
+      </div>
       <ExhibitGrid items={exhibits} />
     </section>
     <section className="home-section topic-section" aria-labelledby="topics-heading">
