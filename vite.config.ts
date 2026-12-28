@@ -20,7 +20,7 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.ts',
       injectRegister: false,
-      injectManifest: { globPatterns: ['**/*.{html,js,css,woff2,webmanifest}', 'icons/*.png'] },
+      injectManifest: { globPatterns: ['**/*.{html,js,css,woff2,webmanifest}', 'icons/hermitage-*.png'] },
       manifest: {
         id: './',
         start_url: './',
@@ -33,9 +33,9 @@ export default defineConfig({
         theme_color: '#f6f1e8',
         background_color: '#f6f1e8',
         icons: [
-          { src: 'icons/app-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: 'icons/app-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/hermitage-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/hermitage-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/hermitage-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
     }),
