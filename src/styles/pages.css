@@ -140,6 +140,7 @@
   .hero h1 { font-size: clamp(3rem, 7.6vw, 5.3rem); }
 }
 @media (min-width: 721px) {
+  .hero { padding-top: clamp(32px, 4vw, 58px); }
   .hero > .room-index { margin-top: calc(12px + 1.4rem); }
 }
 @media (max-width: 720px) {
