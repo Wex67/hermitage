@@ -190,7 +190,7 @@ export const additionalExhibits: Exhibit[] = [
       "zh-CN": "mulian-precious-scroll-zh.mp3"
     },
     "duration": {
-      "ru": 30.5,
+      "ru": 24.9,
       "zh-CN": 41
     }
   },
