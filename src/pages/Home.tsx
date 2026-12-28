@@ -26,6 +26,15 @@ export function Home() {
       </section>
       <HallLinks showPlan />
     </div>
+    <section className="home-section topic-section" aria-labelledby="topics-heading">
+      <div className="topic-heading"><h2 id="topics-heading">{t.themes}</h2></div>
+      <div className="topic-links">
+        {topics.map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>
+          <span className="topic-title">{t.themeTitles[topic]}</span>
+          <span className="topic-count">{t.exhibitCount(exhibits.filter(item => item.topicCodes[topic]).length)}</span>
+        </Link>)}
+      </div>
+    </section>
     <section className="home-section">
       <div className="section-heading"><h2>{t.exhibits}</h2></div>
       <div className="home-tools">
@@ -39,15 +48,6 @@ export function Home() {
         <Link className="button primary" to="/catalogue"><BookOpen size={19} aria-hidden="true" />{t.openCatalogue}</Link>
       </div>
       <ExhibitGrid items={exhibits} />
-    </section>
-    <section className="home-section topic-section" aria-labelledby="topics-heading">
-      <div className="topic-heading"><h2 id="topics-heading">{t.themes}</h2></div>
-      <div className="topic-links">
-        {topics.map(topic => <Link key={topic} to={'/catalogue?topic=' + topic}>
-          <span className="topic-title">{t.themeTitles[topic]}</span>
-          <span className="topic-count">{t.exhibitCount(exhibits.filter(item => item.topicCodes[topic]).length)}</span>
-        </Link>)}
-      </div>
     </section>
   </div>
 }

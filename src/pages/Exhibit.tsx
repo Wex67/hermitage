@@ -26,7 +26,7 @@ export function Exhibit() {
         {item.period && <p className="kicker">{item.period[language]}</p>}
         <h1>{item.title[language]}</h1>
         <AudioGuide key={item.id} item={item} />
-        <p className="exhibit-technique"><span>{t.technique}</span>{item.technique[language]}</p>
+        {item.technique && <p className="exhibit-technique"><span>{t.technique}</span>{item.technique[language]}</p>}
         <section className="about">
           <h2>{t.about}</h2>
           <p>{item.description[language]}</p>

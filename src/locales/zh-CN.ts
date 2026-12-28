@@ -20,6 +20,7 @@ export const zh: typeof ru = {
   pendingHall: '此展厅的资料正在准备中。', pendingShort: '资料准备中',
   backCatalogue: '返回目录',
   overview: '展厅全景', panoramaHint: '左右拖动全景图，点击标记查看展品。',
+  panoramaBrowse: '左右拖动浏览全景。下方可以查看展品详情。',
   mapHint: '请选择平面图上标记的展厅，或从列表中选择。',
   mapFocus: '放大展厅区域', mapSource: '国立埃尔米塔什博物馆平面图',
   zoomIn: '放大', zoomOut: '缩小', zoomReset: '重置缩放',

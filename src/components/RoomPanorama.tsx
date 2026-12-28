@@ -74,6 +74,6 @@ export function RoomPanorama({ hall, items }: { hall: Hall; items: Exhibit[] }) 
         </div>)}
       </div>
     </ImageViewer>
-    <figcaption>{t.panoramaHint}</figcaption>
+    <figcaption>{hall.views.some(view => view.stops?.length) ? t.panoramaHint : t.panoramaBrowse}</figcaption>
   </figure>
 }

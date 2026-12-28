@@ -13,9 +13,9 @@ export function HallLinks({ showPlan = false }: { showPlan?: boolean }) {
         const ready = hasHallMaterials(hall)
         const details = hall.title?.[language] ?? (ready ? t.exhibits : t.pendingShort)
         return <li key={hall.id}><Link to={'/halls/' + hall.id} className={ready ? 'room-link is-ready' : 'room-link'}
-          aria-label={t.hall + ' ' + hall.number + ' · ' + details}>
+          aria-label={t.hall + ' ' + hall.number + ' · ' + details + (!ready && hall.title ? ' · ' + t.pendingShort : '')}>
           <span className="room-number">{hall.number}</span>
-          <span>{details}</span>
+          <span>{details}{!ready && hall.title && <small className="room-status">{t.pendingShort}</small>}</span>
           {ready && <DoorOpen size={18} aria-hidden="true" />}
         </Link></li>
       })}

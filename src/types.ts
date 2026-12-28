@@ -13,7 +13,8 @@ export interface Exhibit {
   sourceId: string
   hallId: string
   title: Localized
-  technique: Localized
+  cardTitle?: Localized
+  technique?: Localized
   description: Localized
   period?: Localized
   topicCodes: TopicCodes

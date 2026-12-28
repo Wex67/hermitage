@@ -20,7 +20,8 @@ export function Catalogue() {
     if (hall && item.hallId !== hall) return false
     if (topic && !item.topicCodes[topic]) return false
     const text = normalize([
-      ...Object.values(item.title), ...Object.values(item.technique), ...Object.values(item.description),
+      ...Object.values(item.title), ...Object.values(item.cardTitle ?? {}),
+      ...Object.values(item.technique ?? {}), ...Object.values(item.description),
       ...Object.values(item.period ?? {}), ...Object.values(item.topicCodes),
     ].join(' '))
     return terms.every(term => text.includes(term))

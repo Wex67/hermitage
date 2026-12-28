@@ -17,6 +17,7 @@
 .room-link { display: grid; grid-template-columns: minmax(48px, .34fr) 1fr auto; gap: 10px; align-items: center; padding: 7px 4px; min-height: 49px; color: var(--muted); font-size: .85rem; }
 .room-link:hover { background: var(--paper); color: var(--accent); }
 .room-link.is-ready { color: var(--accent); font-weight: 650; }
+.room-status { display: block; font-size: .75rem; }
 .room-number { font: 400 1.45rem/1 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
 .room-link.is-ready .room-number { color: var(--accent); }
 .room-index > .text-link { margin-top: 10px; }
@@ -35,14 +36,14 @@
 .topic-links a:focus-visible { outline-offset: -3px; z-index: 1; }
 
 /* Exhibition catalogue and object pages */
-.exhibit-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(13px, 2.15vw, 30px); }
-.exhibit-card a { display: block; height: 100%; border-bottom: 1px solid var(--line); }
-.exhibit-card a:hover h3 { color: var(--accent); }
+.exhibit-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(20px, 2.8vw, 40px) clamp(13px, 2.15vw, 30px); }
+.exhibit-card a { display: block; }
+.exhibit-card a:hover h3, .exhibit-card a:focus-visible h3 { color: var(--accent); }
 .card-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--pale); }
 .card-media > * { width: 100%; height: 100%; object-fit: cover; object-position: center 51%; }
 .card-copy { padding: 12px 0; }
 .card-meta { color: var(--accent); font-size: .72rem; margin: 0 0 6px; }
-.card-copy h3 { overflow-wrap: anywhere; font-size: clamp(1.04rem, 1.7vw, 1.55rem); }
+.card-copy h3 { hyphens: auto; overflow-wrap: anywhere; font-size: clamp(1.04rem, 1.7vw, 1.55rem); }
 .card-copy p { margin: 6px 0 0; color: var(--muted); font-size: .78rem; }
 .filters { display: grid; grid-template-columns: minmax(200px, 1.3fr) minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-bottom: 24px; }
 .filters select { width: 100%; min-height: 48px; color: var(--ink); background: var(--white); border: 1px solid var(--line); padding: 7px; font-weight: 400; }

@@ -12,8 +12,8 @@ export function ExhibitGrid({ items }: { items: Exhibit[] }) {
         <div className="card-media"><MediaImage file={item.image} alt="" loading="lazy" width={1280} height={1707} /></div>
         <div className="card-copy">
           <div className="card-meta">{t.hall} {halls.find(hall => hall.id === item.hallId)?.number}</div>
-          <h3>{item.title[language]}</h3>
-          <p>{item.technique[language]}</p>
+          <h3>{(item.cardTitle ?? item.title)[language]}</h3>
+          {item.technique && <p>{item.technique[language]}</p>}
         </div>
       </Link>
     </article>)}
