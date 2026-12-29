@@ -28,7 +28,8 @@ export interface HallView {
   width: number
   height: number
   crop?: { start: number; end: number }
-  stops?: { exhibitId: string; x: number; y: number }[]
+  // Coordinates in pixels of the original photo, before cropping.
+  stops?: { exhibitId: string; x: number; y: number; labelAbove?: boolean }[]
 }
 
 export interface Hall {

@@ -1,4 +1,3 @@
-import { Image } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../hooks/useLanguage'
@@ -23,7 +22,10 @@ export function RoomPanorama({ hall, items }: { hall: Hall; items: Exhibit[] }) 
     const measure = () => {
       const nextWidth = cycle.getBoundingClientRect().width
       if (!nextWidth || nextWidth === cycleWidth) return
-      const cycleOffset = cycleWidth ? viewport.scrollLeft / cycleWidth : 2
+      const firstPin = cycle.querySelector<HTMLElement>('.panorama-stop')
+      const initialShift = firstPin && viewport.clientWidth < 600
+        ? Math.max(0, firstPin.offsetLeft - viewport.clientWidth * 0.35) : 0
+      const cycleOffset = cycleWidth ? viewport.scrollLeft / cycleWidth : 2 + initialShift / nextWidth
       cycleWidth = nextWidth
       viewport.scrollLeft = cycleOffset * cycleWidth
     }
@@ -43,7 +45,7 @@ export function RoomPanorama({ hall, items }: { hall: Hall; items: Exhibit[] }) 
       observer.disconnect()
       viewport.removeEventListener('scroll', wrap)
     }
-  }, [])
+  }, [hall.id])
 
   return <figure className="room-panorama">
     <ImageViewer label={t.overview} horizontal viewportRef={viewportRef}>
@@ -54,19 +56,22 @@ export function RoomPanorama({ hall, items }: { hall: Hall; items: Exhibit[] }) 
             const start = view.crop?.start ?? 0
             const width = (view.crop?.end ?? view.width) - start
             return <div key={view.image} className="panorama-frame" style={{ aspectRatio: width + ' / ' + view.height }}>
-              <div className="panorama-photo" style={{ left: -100 * start / width + '%', width: 100 * view.width / width + '%' }}>
-                <MediaImage file={view.image} alt={offset === 0 ? hall.title?.[language] ?? t.hall + ' ' + hall.number : ''}
-                  width={view.width} height={view.height} draggable={false} />
+              <div className="panorama-crop">
+                <div className="panorama-photo" style={{ left: -100 * start / width + '%', width: 100 * view.width / width + '%' }}>
+                  <MediaImage file={view.image} alt={offset === 0 ? hall.title?.[language] ?? t.hall + ' ' + hall.number : ''}
+                    width={view.width} height={view.height} draggable={false} />
+                </div>
               </div>
-              {view.stops?.map(({ exhibitId, x, y }) => {
+              {view.stops?.map(({ exhibitId, x, y, labelAbove }) => {
                 const item = byId.get(exhibitId)
                 if (!item) return null
                 return <Link key={item.id} className="panorama-stop" to={'/exhibits/' + item.id}
-                  style={{ left: x + '%', top: y + '%' }} draggable={false}
+                  style={{ left: (x - start) / width * 100 + '%', top: y / view.height * 100 + '%' }}
+                  data-above={labelAbove} draggable={false}
                   tabIndex={offset === 0 ? undefined : -1}
                   onMouseDown={offset === 0 ? undefined : event => event.preventDefault()}>
-                  <span className="panorama-pin"><Image size={18} aria-hidden="true" /></span>
-                  <span className="panorama-name">{item.title[language]}</span>
+                  <span className="panorama-pin" aria-hidden="true" />
+                  <span className="panorama-name">{(item.cardTitle ?? item.title)[language]}</span>
                 </Link>
               })}
             </div>

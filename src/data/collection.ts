@@ -23,17 +23,17 @@ export const halls: Hall[] = [
     {
       image: 'hall-351a-view-2-wide.jpg', width: 1280, height: 339, crop: { start: 113, end: 919 },
       stops: [
-        { exhibitId: 'bronze-mirror', x: 14, y: 47 },
-        { exhibitId: 'dragon-silk', x: 31, y: 71 },
-        { exhibitId: 'dragon-flask', x: 48, y: 40 },
+        { exhibitId: 'bronze-mirror', x: 227, y: 129, labelAbove: true },
+        { exhibitId: 'dragon-silk', x: 389, y: 182 },
+        { exhibitId: 'dragon-flask', x: 501, y: 148, labelAbove: true },
       ],
     },
     {
       image: 'hall-351a-view-1.jpg', width: 1280, height: 352, crop: { start: 140, end: 1235 },
       stops: [
-        { exhibitId: 'oracle-bone', x: 18, y: 51 },
-        { exhibitId: 'gui-vessel', x: 35, y: 70 },
-        { exhibitId: 'court-lady', x: 51, y: 46 },
+        { exhibitId: 'oracle-bone', x: 312, y: 191 },
+        { exhibitId: 'gui-vessel', x: 487, y: 200, labelAbove: true },
+        { exhibitId: 'court-lady', x: 1137, y: 181 },
       ],
     },
   ],
@@ -48,8 +48,20 @@ export const halls: Hall[] = [
   },
   mapArea: { x: 366, y: 378, width: 46, height: 62 },
   views: [
-    { image: 'hall-352-1.jpg', width: 1280, height: 328, crop: { start: 24, end: 931 } },
-    { image: 'hall-352-2.jpg', width: 1280, height: 348, crop: { start: 198, end: 1158 } },
+    {
+      image: 'hall-352-1.jpg', width: 1280, height: 328, crop: { start: 55, end: 931 },
+      stops: [
+        { exhibitId: 'guan-yu', x: 110, y: 123 },
+        { exhibitId: 'confucius-rubbing', x: 772, y: 116, labelAbove: true },
+      ],
+    },
+    {
+      image: 'hall-352-2.jpg', width: 1280, height: 348, crop: { start: 198, end: 1202 },
+      stops: [
+        { exhibitId: 'yuan-banknote', x: 938, y: 189 },
+        { exhibitId: 'acupuncture-figure', x: 1080, y: 173, labelAbove: true },
+      ],
+    },
   ],
 },
 {
@@ -69,8 +81,21 @@ export const halls: Hall[] = [
   },
   mapArea: { x: 366, y: 481, width: 46, height: 41 },
   views: [
-    { image: 'hall-354-1.jpg', width: 1280, height: 324, crop: { start: 81, end: 1164 } },
-    { image: 'hall-354-2.jpg', width: 1280, height: 319, crop: { start: 455, end: 1231 } },
+    {
+      image: 'hall-354-1.jpg', width: 1280, height: 324, crop: { start: 63, end: 1164 },
+      stops: [
+        { exhibitId: 'kangxi-mechanical-toys', x: 177, y: 118, labelAbove: true },
+        { exhibitId: 'dancing-crane-chair-cover', x: 797, y: 133, labelAbove: true },
+        { exhibitId: 'mulian-precious-scroll', x: 975, y: 178 },
+      ],
+    },
+    {
+      image: 'hall-354-2.jpg', width: 1280, height: 319, crop: { start: 455, end: 1251 },
+      stops: [
+        { exhibitId: 'lotus-incense-burner', x: 847, y: 184 },
+        { exhibitId: 'imperial-enamel-cups', x: 1140, y: 195 },
+      ],
+    },
   ],
 },
 {
@@ -83,8 +108,20 @@ export const halls: Hall[] = [
   },
   mapArea: { x: 366, y: 522, width: 46, height: 41 },
   views: [
-    { image: 'hall-355-1.jpg', width: 1280, height: 349, crop: { start: 21, end: 1020 } },
-    { image: 'hall-355-2.jpg', width: 1280, height: 341, crop: { start: 284, end: 1180 } },
+    {
+      image: 'hall-355-1.jpg', width: 1280, height: 349, crop: { start: 21, end: 1020 },
+      stops: [
+        { exhibitId: 'nicholas-ii-coronation-gifts', x: 332, y: 114, labelAbove: true },
+        { exhibitId: 'phoenix-peony-vase', x: 470, y: 135 },
+      ],
+    },
+    {
+      image: 'hall-355-2.jpg', width: 1280, height: 341, crop: { start: 284, end: 1180 },
+      stops: [
+        { exhibitId: 'imperial-ink-set', x: 829, y: 164, labelAbove: true },
+        { exhibitId: 'jade-wedding-cup', x: 1095, y: 174 },
+      ],
+    },
   ],
 },
 ]

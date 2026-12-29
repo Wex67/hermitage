@@ -25,7 +25,7 @@
 .hero + .home-section { margin-top: 0; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 20px; padding-bottom: 9px; }
 .topic-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.topic-heading { padding: clamp(18px, 3vw, 42px); background: var(--pale); }
+.topic-heading { display: grid; align-content: center; padding: clamp(18px, 3vw, 42px); background: var(--pale); }
 .topic-heading h2 { max-width: 13ch; text-wrap: balance; }
 .topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; }
 .topic-links a { display: grid; align-content: space-between; gap: 10px; min-height: 103px; padding: clamp(14px, 2vw, 28px); background: var(--white); }
@@ -104,24 +104,31 @@
 .room-panorama figcaption { margin-top: 8px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
 .panorama-stage { display: flex; width: max-content; user-select: none; }
 .panorama-cycle { display: flex; flex: none; }
-.panorama-frame { position: relative; flex: none; height: clamp(240px, 31vw, 430px); overflow: hidden; }
+.panorama-frame { position: relative; flex: none; height: clamp(240px, 31vw, 430px); }
+.panorama-crop { position: absolute; inset: 0; overflow: hidden; }
 .panorama-photo { position: absolute; inset-block: 0; }
 .panorama-photo > * { width: 100%; height: 100%; max-width: none; }
 .panorama-stop {
-  position: absolute; display: flex; align-items: center; flex-direction: column; gap: 4px;
-  min-width: 44px; transform: translate(-50%, -22px); text-align: center;
+  position: absolute; z-index: 1; display: flex; align-items: center; flex-direction: column;
+  width: 44px; transform: translate(-50%, -22px); text-align: center;
 }
+.panorama-stop[data-above] { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 22px)); }
 .panorama-pin {
-  display: grid; place-items: center; width: 44px; height: 44px; color: var(--white);
-  background: var(--accent); border: 2px solid var(--white); border-radius: 50%;
+  display: grid; place-items: center; width: 44px; height: 44px; position: relative;
 }
+.panorama-pin::before {
+  content: ''; width: 14px; height: 14px; background: var(--accent); border: 3px solid var(--white);
+  border-radius: 50%; box-shadow: 0 1px 5px #27161080;
+}
+.panorama-pin::after { content: ''; position: absolute; bottom: 0; width: 2px; height: 14px; background: var(--white); }
+.panorama-stop[data-above] .panorama-pin::after { top: 0; }
 .panorama-name {
-  max-width: 154px; padding: 4px 7px; color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line); font-size: .74rem; font-weight: 650; line-height: 1.25;
+  width: max-content; max-width: 154px; padding: 6px 9px; color: var(--ink); background: var(--white);
+  box-shadow: 0 1px 5px #27161040; font-size: .75rem; font-weight: 600; line-height: 1.25; text-wrap: balance;
 }
-.panorama-stop:hover .panorama-pin { background: var(--accent-dark); }
-.panorama-stop:hover .panorama-name { text-decoration: underline; text-underline-offset: .18em; }
-.panorama-stop:focus-visible { z-index: 1; outline-color: var(--white); }
+.panorama-stop:is(:hover, :focus-visible) .panorama-name { color: var(--white); background: var(--accent); }
+.panorama-stop:focus-visible { outline: none; }
+.panorama-stop:focus-visible .panorama-name { outline: 2px solid var(--white); }
 
 /* Offline library */
 .offline-layout { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 16px; align-items: start; }
