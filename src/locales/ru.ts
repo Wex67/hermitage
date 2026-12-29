@@ -18,7 +18,7 @@ export const ru = {
     inventions: 'Экспонаты связанные с изобретениями Китая',
   },
   search: 'Поиск экспонатов', searchHint: 'Название, материал или эпоха', hall: 'Зал', halls: 'Залы',
-  theme: 'Тема', allHalls: 'Все залы', allTopics: 'Все темы', reset: 'Сбросить фильтры',
+  theme: 'Тема', allHalls: 'Все залы', allTopics: 'Все темы', reset: 'Сбросить фильтры', closeFilter: 'Закрыть',
   empty: 'По вашему запросу экспонаты не найдены.', pendingTheme: 'Материалы по этой теме готовятся.',
   pendingHall: 'Материалы этого зала готовятся.', pendingShort: 'Материалы готовятся',
   backCatalogue: 'К каталогу',

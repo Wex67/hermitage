@@ -15,7 +15,7 @@ export const zh: typeof ru = {
     inventions: '与中国发明有关的展品',
   },
   search: '搜索藏品', searchHint: '名称、材质或年代', hall: '展厅', halls: '展厅',
-  theme: '主题', allHalls: '全部展厅', allTopics: '全部主题', reset: '重置筛选',
+  theme: '主题', allHalls: '全部展厅', allTopics: '全部主题', reset: '重置筛选', closeFilter: '关闭',
   empty: '未找到符合条件的展品。', pendingTheme: '此主题的资料正在准备中。',
   pendingHall: '此展厅的资料正在准备中。', pendingShort: '资料准备中',
   backCatalogue: '返回目录',

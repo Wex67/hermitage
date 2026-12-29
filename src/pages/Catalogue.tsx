@@ -1,6 +1,7 @@
 import { Search } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
 import { ExhibitGrid } from '../components/ExhibitGrid'
+import { CatalogueFilter } from '../components/CatalogueFilter'
 import { exhibits, halls, topics } from '../data/collection'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -40,18 +41,13 @@ export function Catalogue() {
       <label>{t.search}<span className="search-field"><Search size={19} aria-hidden="true" />
         <input type="search" placeholder={t.searchHint} value={query} onChange={e => update('q', e.target.value)} />
       </span></label>
-      <label><span id="hall-filter-label">{t.hall}</span>
-        <select aria-labelledby="hall-filter-label" value={hall} onChange={e => update('hall', e.target.value)}>
-          <option value="">{t.allHalls}</option>
-          {halls.map(item => <option value={item.id} key={item.id}>{item.title ? item.number + ' · ' + item.title[language] : item.number}</option>)}
-        </select>
-      </label>
-      <label><span id="topic-filter-label">{t.theme}</span>
-        <select aria-labelledby="topic-filter-label" value={topic} onChange={e => update('topic', e.target.value)}>
-          <option value="">{t.allTopics}</option>
-          {topics.map(item => <option value={item} key={item}>{t.themeTitles[item]}</option>)}
-        </select>
-      </label>
+      <CatalogueFilter label={t.hall} closeLabel={t.closeFilter} value={hall} onChange={value => update('hall', value)}
+        options={[{ value: '', label: t.allHalls }, ...halls.map(item => ({
+          value: item.id,
+          label: item.title ? item.number + ' · ' + item.title[language] : item.number,
+        }))]} />
+      <CatalogueFilter label={t.theme} closeLabel={t.closeFilter} value={topic} onChange={value => update('topic', value)}
+        options={[{ value: '', label: t.allTopics }, ...topics.map(value => ({ value, label: t.themeTitles[value] }))]} />
     </div>
     {matches.length ? <ExhibitGrid items={matches} /> : <div className="empty" role="status">
       <p>{hall && !exhibits.some(item => item.hallId === hall) ? t.pendingHall :
